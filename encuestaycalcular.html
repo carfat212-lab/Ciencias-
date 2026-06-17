@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Encuesta y Calculadora</title>
+</head>
+
+<body style="text-align:center; font-family:Arial; background:#f3f3ff;">
+
+<h1>Encuesta y Calculadora de Ciencias</h1>
+
+<hr>
+
+<h2>Encuesta</h2>
+
+<p>¿Te gustó el tema de ciencias?</p>
+
+<button onclick="opinion('Sí')">Sí</button>
+<button onclick="opinion('Más o menos')">Más o menos</button>
+<button onclick="opinion('No')">No</button>
+
+<h3>Opiniones:</h3>
+<ul id="lista"></ul>
+
+<hr>
+
+<h2>Calculadora de Velocidad</h2>
+
+<p>Velocidad = distancia / tiempo</p>
+
+<input id="distancia" type="number" placeholder="Distancia (km)">
+<br><br>
+
+<input id="tiempo" type="number" placeholder="Tiempo (horas)">
+<br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<h2 id="resultado"></h2>
+
+<br><br>
+
+<a href="index.html">Volver</a>
+
+<script>
+function opinion(texto){
+  let li = document.createElement("li");
+  li.textContent = "Opinión: " + texto;
+  document.getElementById("lista").appendChild(li);
+}
+
+function calcular(){
+  let d = Number(document.getElementById("distancia").value);
+  let t = Number(document.getElementById("tiempo").value);
+
+  if(t == 0){
+    document.getElementById("resultado").innerText = "El tiempo no puede ser 0";
+    return;
+  }
+
+  let v = d / t;
+
+  document.getElementById("resultado").innerText =
+  "Velocidad: " + v + " km/h";
+}
+</script>
+
+</body>
+</html>
